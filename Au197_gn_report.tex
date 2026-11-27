@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\sisetup{separate-uncertainty=true}
+
+% isotopes and reactions
+\newcommand{\nuc}[2]{\ensuremath{^{#1}\mathrm{#2}}}
+\newcommand{\Au}[1]{\nuc{#1}{Au}}
+\newcommand{\gn}{\ensuremath{(\gamma,n)}}
+\newcommand{\ntwon}{\ensuremath{(n,2n)}}
+\newcommand{\BIF}{\ensuremath{\mathrm{BIF}}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\title{\Au{196} production by \Au{197}\gn\ in the EAR1CC Au foil\\[2pt]
+       \large Short report}
+\author{A.~Mengoni\\ \small n\_TOF Collaboration, CERN}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+%---------------------------------------------------------------------
+\section{Purpose}
+The \Au{196} measured in the EAR1CC gold foil (\file{input_EAR1CC_BurialDating})
+is usually attributed to \Au{197}\ntwon\Au{196}. The prompt in-beam photon flux
+at n\_TOF EAR1 also extends well above the \Au{197}\gn\ threshold
+(\SI{8.07}{MeV}). This calculation estimates the \Au{196} made by photons,
+i.e.\ the part of the measured \Au{196} that does not come from \ntwon.
+
+%---------------------------------------------------------------------
+\section{Inputs}
+The input quantities are listed in Table~\ref{tab:inputs}. The TENDL-2025
+\Au{197}\gn\Au{196} cross section used in the calculation is shown in
+Fig.~\ref{fig:xs}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth,trim=30 45 50 55,clip]{197Au_gn_xsection.pdf}
+\caption{TENDL-2025~\cite{TENDL} \Au{197}\gn\Au{196} cross section
+(line; \file{data/197Au.gn}) compared with the experimental data in
+EXFOR~\cite{EXFOR} (symbols, labelled by year and first author). The
+TENDL-2025 threshold is at \SI{8.072}{MeV}; the giant dipole resonance
+peaks at \SI{498}{mb} near \SI{13}{MeV}.}
+\label{fig:xs}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Input data of the calculation.}
+\label{tab:inputs}
+\small
+\begin{tabular}{@{}lp{0.70\textwidth}@{}}
+\toprule
+quantity & value \\
+\midrule
+sample & Au foil, $m=\SI{1.3080}{g}$, diameter $d=\SI{30}{mm}$, $t=\SI{0.0958}{mm}$
+         $\rightarrow$ \SI{5.658e20}{atoms/cm^2} (\SI{0.185}{g/cm^2}), \num{3.999e21} atoms \\
+beam & \num{2.630e18} protons $=$ \num{3.757e5} nominal pulses of \num{7e12} protons \\
+times & $t_\mathrm{irr}=\SI{1965745}{s}$, $t_\mathrm{wait}=\SI{15725}{s}$, $t_\mathrm{count}=\SI{259889}{s}$ \\
+photon flux & prompt in-beam $\gamma$, $E\,d\Phi/dE$ per pulse of \num{7e12} protons,
+              integrated over the beam profile (capture collimator);
+              Guerrero et al.~\cite{Guerrero2013}, Fig.~15 \\
+cross section & TENDL-2025~\cite{TENDL} \Au{197}\gn\Au{196}; threshold \SI{8.072}{MeV},
+                maximum \SI{498}{mb} at \SI{13}{MeV} (GDR) \\
+BIF (photons) & 0.766, taken equal to the BIF of the \Au{196} (high-energy neutron) rows \\
+photon attenuation & 0.9954 (thin target, $\mu/\rho=\SI{0.050}{cm^2/g}$) \\
+decay data & $T_{1/2}(\Au{196})=\SI{6.1665}{d}$;
+             \SI{355.73}{keV} ($I_\gamma=0.870$, $\varepsilon=\num{9.599e-3}$),
+             \SI{333.03}{keV} ($I_\gamma=0.229$, $\varepsilon=\num{1.006e-2}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%---------------------------------------------------------------------
+\section{Method}
+The calculation (\file{scripts/calculate_gn_activity.py}) follows the same
+activation conventions as \file{calculate_counts.py}. With $\varphi_i$ the
+lethargy flux $E\,d\Phi/dE$ in bin $i$ (per pulse, full beam), the number of
+\Au{196} nuclei produced per pulse is
+\begin{equation}
+  Y_\mathrm{pulse} = \BIF\; f_\mathrm{att}\; n_\mathrm{areal}
+  \sum_i \varphi_i \int_{E_{i}}^{E_{i+1}} \sigma(E)\,\frac{dE}{E}\,,
+  \qquad
+  n_\mathrm{areal} = \frac{m\,N_A}{M_\mathrm{Au}\,\pi r^2}\,,
+  \qquad
+  f_\mathrm{att} = \frac{1-e^{-\mu t}}{\mu t}\,.
+\end{equation}
+For a constant beam intensity, the production rate, the activity at the end of
+irradiation and the number of counts in a $\gamma$ line are
+\begin{align}
+  R &= \frac{Y_\mathrm{pulse}\,N_\mathrm{pulses}}{t_\mathrm{irr}}\,,
+  \qquad N_\mathrm{pulses} = \frac{N_p}{\num{7e12}}\,, \\
+  A_0 &= R\left(1-e^{-\lambda t_\mathrm{irr}}\right), \\
+  C_\gamma &= \frac{A_0}{\lambda}\, e^{-\lambda t_\mathrm{wait}}
+              \left(1-e^{-\lambda t_\mathrm{count}}\right) \varepsilon\, I_\gamma\,.
+\end{align}
+The $\sigma$ integral starts at the zero-$\sigma$ threshold point
+(\SI{8.072}{MeV}), so the ramp up to \SI{9}{MeV} is included. Three
+representations of the same Fig.~15 prompt curve were used to check the
+sensitivity to digitisation and binning.
+
+%---------------------------------------------------------------------
+\section{Results}
+Reference case (\file{data/EAR1-gflux}, 10 bins/decade):
+\begin{itemize}
+  \item photons above threshold: \num{2.06e5} per pulse (full beam);
+        flux-averaged $\sigma$ above threshold $=\SI{118}{mb}$;
+  \item $\int\sigma\,E\,d\Phi/dE\;d\ln E = \SI{2.43e4}{b}\cdot\gamma$/pulse
+        $\rightarrow$ 10.49 \Au{196} per pulse, \num{3.94e6} \Au{196} in total;
+  \item $R=\SI{2.00}{s^{-1}}$, saturation factor 0.922,
+        $A_0=\SI{1.85}{Bq}$ at the end of irradiation (\SI{1.41}{Bq/g}),
+        \SI{1.81}{Bq} at the start of counting.
+\end{itemize}
+
+The results for the three flux representations are given in
+Table~\ref{tab:results}. The measured counts are 9226 (\SI{355.73}{keV}) and
+2625 (\SI{333.03}{keV}).
+
+\begin{table}[htbp]
+\centering
+\caption{Calculated \Au{197}\gn\Au{196} yield, activity and counts, compared
+with the measured counts $C_\mathrm{exp}$ (BIF $=0.766$).}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\SI{355.7}{keV}} & \multicolumn{2}{c}{\SI{333.0}{keV}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+flux representation & \Au{196}/pulse & $A_0$ [Bq] & $C$ & $C/C_\mathrm{exp}$ & $C$ & $C/C_\mathrm{exp}$ \\
+\midrule
+\file{data/EAR1-gflux} (10 bins/dec)     & 10.49 & 1.849 & 3337 & 0.362 & 920.5 & 0.351 \\
+digitised points, log-log interp.       &  9.88 & 1.742 & 3142 & 0.341 & 866.8 & 0.330 \\
+Fig.~15 vector extraction (100 bins/dec) &  9.72 & 1.713 & 3091 & 0.335 & 852.6 & 0.325 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two $\gamma$ lines give consistent ratios (within 3\%). The three flux
+representations agree within 8\%. The coarse 10 bins/decade file gives the
+highest value: in the 8--20~MeV region its bin averages lie a few percent above
+the finer representations (Fig.~\ref{fig:flux}, top). The vector extraction
+(100 bins/decade) is the most faithful representation of Fig.~15
+of Ref.~\cite{Guerrero2013}.
+
+About 90\% of the \gn\ yield comes from photons of 10--20~MeV
+(Fig.~\ref{fig:flux}, bottom), i.e.\ from the GDR region.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{{{artifact:art_8822b4db-9580-4530-97b6-0dd37f2e11b7}}}
+\caption{Top: prompt photon flux (three representations of Fig.~15 of
+Ref.~\cite{Guerrero2013}) and the TENDL-2025 \Au{197}\gn\ cross section.
+Bottom: $\sigma\,E\,d\Phi/dE$, the yield per unit $\ln E$.}
+\label{fig:flux}
+\end{figure}
+
+%---------------------------------------------------------------------
+\section{Uncertainties and caveats}
+\begin{enumerate}
+  \item \textbf{Photon BIF.} The largest single assumption. The photon beam
+        profile is taken to be the same as the high-energy neutron one
+        (BIF $=0.766$). All results scale linearly with the BIF;
+        BIF $=0.455$ (the low-energy value) would give
+        $C/C_\mathrm{exp}\approx 0.20$--$0.21$.
+  \item \textbf{Photon flux.} Fig.~15 of Ref.~\cite{Guerrero2013} is a
+        simulation for the 2nd-generation spallation target with H$_2$O
+        moderator. No measured photon spectrum above \SI{8}{MeV} is available;
+        the spectrum of the target used in the irradiation may differ.
+  \item \textbf{Cross section.} TENDL-2025 $\sigma\gn$; about 5--10\%
+        uncertainty near the GDR peak.
+  \item \textbf{Delayed photons} are neglected; above \SI{8}{MeV} they are
+        about $10^{-3}$ of the prompt component.
+  \item \textbf{Time structure.} The prompt photons arrive within the first
+        $\sim\SI{0.5}{\micro s}$ ($\gamma$-flash); this does not affect an
+        activation yield integrated over the irradiation. A constant beam
+        intensity is assumed for the saturation factor (0.922); with
+        $T_{1/2}=\SI{6.17}{d}$ and $t_\mathrm{irr}\approx\SI{22.8}{d}$, an
+        uneven proton history could change $A_0$ by a few percent.
+\end{enumerate}
+
+%---------------------------------------------------------------------
+\section{Conclusion}
+The prompt in-beam photon flux produces, through \Au{197}\gn, about
+\textbf{one third (0.33--0.36)} of the \Au{196} measured in the EAR1CC Au foil,
+i.e.\ $A_0\approx{}$1.7--\SI{1.8}{Bq} at the end of irradiation. The
+remaining $\approx$\,64--67\% ($\approx$\,5900--6100 counts in the
+\SI{355.7}{keV} line) is to be attributed to \Au{197}\ntwon\Au{196}. The \gn\
+correction is therefore not negligible for the \ntwon\ analysis. Its
+uncertainty is dominated by the photon BIF and by the simulated photon
+spectrum, rather than by the digitisation of Fig.~15.
+
+%---------------------------------------------------------------------
+\section*{Files}
+Paths are relative to this report (root of the \file{197Au_gn} folder).
+\begin{itemize}\small
+  \item \file{scripts/calculate_gn_activity.py} -- calculation;
+        \file{README.md} -- usage, options, units
+  \item \file{input_EAR1CC_BurialDating} -- sample, $\gamma$-line and irradiation data
+  \item \file{data/197Au.gn} -- TENDL-2025 $\sigma\gn$, plotted in
+        \file{197Au_gn_xsection.pdf} (Fig.~\ref{fig:xs}, with EXFOR data); \file{plot_xsect} -- gnuplot macro that plots \file{data/197Au.gn}
+  \item \file{data/EAR1-gflux}, \file{data/figure_15_prompt_photon_flux_data.txt}
+        -- prompt photon flux (binned, digitised points)
+  \item \file{results_gn/out_gflux.txt}, \file{out_points.txt}, \file{out_vec.txt}
+        -- full outputs of the three runs
+  \item \file{results_gn/tab_gflux.txt}, \file{tab_vec.txt}
+        -- per-bin contributions to the $\sigma$ integral
+  \item \file{results_gn/au196_gn_results.md} -- results table;
+        \file{results_gn/au196_gn_flux_xs.png} -- Fig.~\ref{fig:flux}
+  \item \file{data/CGuerrero-2013.pdf} -- Ref.~\cite{Guerrero2013}
+\end{itemize}
+
+%---------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{Guerrero2013}
+  C.~Guerrero \emph{et al.} (The n\_TOF Collaboration),
+  ``Performance of the neutron time-of-flight facility n\_TOF at CERN'',
+  Eur.\ Phys.\ J.\ A \textbf{49} (2013) 27,
+  \href{https://doi.org/10.1140/epja/i2013-13027-6}{doi:10.1140/epja/i2013-13027-6}.
+\bibitem{TENDL}
+  A.J.~Koning, D.~Rochman, J.-Ch.~Sublet, N.~Dzysiuk, M.~Fleming, S.~van~der~Marck,
+  ``TENDL: Complete nuclear data library for innovative nuclear science and technology'',
+  Nucl.\ Data Sheets \textbf{155} (2019) 1;
+  TENDL-2025 release.
+\bibitem{EXFOR}
+  N.~Otuka \emph{et al.},
+  ``Towards a more complete and accurate experimental nuclear reaction data library (EXFOR): international collaboration between nuclear reaction data centres (NRDC)'',
+  Nucl.\ Data Sheets \textbf{120} (2014) 272.
+\end{thebibliography}
+
+\end{document}
