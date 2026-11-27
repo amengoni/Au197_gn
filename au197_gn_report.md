@@ -9,7 +9,7 @@ The 196Au measured in the EAR1CC gold foil (input_EAR1CC_BurialDating) is usuall
 | sample | Au foil, m = 1.3080 g, Ø 30 mm, t = 0.0958 mm → 5.658e20 at/cm² (0.185 g/cm²), 3.999e21 atoms |
 | beam | 2.630e18 protons = 3.757e5 nominal pulses of 7e12 p |
 | times | t_irr = 1 965 745 s, t_wait = 15 725 s, t_count = 259 889 s |
-| photon flux | prompt in-beam γ, E·dΦ/dE per 7e12-p pulse, integrated over the beam profile (capture collimator); Guerrero et al., EPJA 49 (2013) 27, Fig. 15 |
+| photon flux | prompt in-beam γ, E·dΦ/dE per 7e12-p pulse, integrated over the beam profile (capture collimator); Guerrero et al., EPJA 49 (2013) 27, Fig. 15 ([data/CGuerrero-2013.pdf](data/CGuerrero-2013.pdf)) |
 | cross section | TENDL-2025 197Au(γ,n)196Au; threshold 8.072 MeV, maximum 498 mb at 13 MeV (GDR) |
 | BIF (photons) | 0.766, taken equal to the BIF of the 196Au (high-energy neutron) rows |
 | photon attenuation | 0.9954 (thin target, μ/ρ = 0.050 cm²/g) |
@@ -45,7 +45,7 @@ The two γ lines give consistent ratios (within 3%). The three flux representati
 
 About 90% of the (γ,n) yield comes from photons of 10–20 MeV (Figure 1), i.e. from the GDR region.
 
-![Figure 1]({{artifact:dd4ad490-eb78-4ea5-92c7-e53b30955151}})
+![Figure 1](results_gn/au196_gn_flux_xs.png)
 
 **Figure 1.** Top: prompt photon flux (three representations of Guerrero 2013 Fig. 15) and the TENDL-2025 197Au(γ,n) cross section. Bottom: σ·E dΦ/dE, the yield per unit ln E.
 
@@ -59,8 +59,11 @@ About 90% of the (γ,n) yield comes from photons of 10–20 MeV (Figure 1), i.e.
 ## 6. Conclusion
 The prompt in-beam photon flux produces, through 197Au(γ,n), about **one third (0.33–0.36)** of the 196Au measured in the EAR1CC Au foil, i.e. A0 ≈ 1.7–1.8 Bq at end of irradiation. The remaining ≈ 64–67% (≈ 5900–6100 counts in the 355.7 keV line) is to be attributed to 197Au(n,2n)196Au. The (γ,n) correction is therefore not negligible for the (n,2n) analysis. Its uncertainty is dominated by the photon BIF and by the simulated photon spectrum, rather than by the digitisation of Fig. 15.
 
-## Files (197Au_gn folder)
-- scripts/calculate_gn_activity.py — calculation; README.md — usage, options, units
-- results_gn/out_gflux.txt, out_points.txt, out_vec.txt — full outputs of the three runs
-- results_gn/tab_gflux.txt, tab_vec.txt — per-bin contributions to the σ integral
-- results_gn/au196_gn_results.md — results table; results_gn/au196_gn_flux_xs.png — Figure 1
+## Files (paths relative to this report)
+- [scripts/calculate_gn_activity.py](scripts/calculate_gn_activity.py) — calculation; [README.md](README.md) — usage, options, units
+- [input_EAR1CC_BurialDating](input_EAR1CC_BurialDating) — sample, γ-line and irradiation data
+- [data/197Au.gn](data/197Au.gn) — TENDL-2025 σ(γ,n), plotted in [197Au(g,n)196Au_xsection.pdf](197Au(g,n)196Au_xsection.pdf) with [plot_xsect](plot_xsect)
+- [data/EAR1-gflux](data/EAR1-gflux), [data/figure_15_prompt_photon_flux_data.txt](data/figure_15_prompt_photon_flux_data.txt) — prompt photon flux (binned, digitised points)
+- [results_gn/out_gflux.txt](results_gn/out_gflux.txt), [out_points.txt](results_gn/out_points.txt), [out_vec.txt](results_gn/out_vec.txt) — full outputs of the three runs
+- [results_gn/tab_gflux.txt](results_gn/tab_gflux.txt), [tab_vec.txt](results_gn/tab_vec.txt) — per-bin contributions to the σ integral
+- [results_gn/au196_gn_results.md](results_gn/au196_gn_results.md) — results table; [results_gn/au196_gn_flux_xs.png](results_gn/au196_gn_flux_xs.png) — Figure 1
