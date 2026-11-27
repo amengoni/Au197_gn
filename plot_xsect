@@ -1,0 +1,7 @@
+#
+set grid
+set xrange [ * : 40.0000 ] noreverse writeback
+set xlabel "gamma-ray energy [MeV]" 
+set ylabel "cross section [b]" 
+plot "data/197Au.gn" u 1:2 w steps lw 2
+#    EOF

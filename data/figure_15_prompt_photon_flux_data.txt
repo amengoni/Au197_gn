@@ -1,0 +1,27 @@
+# Digitized Data from Figure 15: Energy distribution of the prompt in-beam photons
+# Reference: C. Guerrero et al., Eur. Phys. J. A (2013) 49: 27 (Page 12)
+# Note: Prompt (H2O) and Prompt (H2O+10B) curves overlap identically across the spectrum.
+#
+# Columns:
+# 1. Gamma-ray Energy (MeV)
+# 2. Prompt (H2O) Photon Flux [E*dPhi/dE/Pulse]
+# 3. Prompt (H2O+10B) Photon Flux [E*dPhi/dE/Pulse]
+#Energy_MeV    Prompt_H2O_Flux    Prompt_H2O_B10_Flux
+1.00E-02      6.00E+01           6.00E+01
+2.00E-02      8.00E+02           8.00E+02
+5.00E-02      1.10E+04           1.10E+04
+1.00E-01      3.30E+04           3.30E+04
+2.00E-01      4.50E+04           4.50E+04
+5.00E-01      1.10E+05           1.10E+05
+1.00E+00      2.10E+05           2.10E+05
+2.00E+00      2.60E+05           2.60E+05
+5.00E+00      2.10E+05           2.10E+05
+1.00E+01      1.40E+05           1.40E+05
+2.00E+01      8.00E+04           8.00E+04
+5.00E+01      3.50E+04           3.50E+04
+1.00E+02      1.60E+04           1.60E+04
+2.00E+02      9.50E+03           9.50E+03
+5.00E+02      6.50E+03           6.50E+03
+1.00E+03      4.20E+03           4.20E+03
+2.00E+03      1.50E+03           1.50E+03
+5.00E+03      1.00E+02           1.00E+02

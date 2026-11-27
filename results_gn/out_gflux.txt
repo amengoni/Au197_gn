@@ -1,0 +1,18 @@
+# 197Au(g,n)196Au activation by the prompt in-beam photon flux
+# input         : input_EAR1CC_BurialDating   (sample CC, area EAR1CC)
+# flux          : data/EAR1-gflux  -> binned lethargy flux (constant E dPhi/dE per bin)
+# cross section : data/197Au.gn  (threshold 8.072 MeV)
+# sample        : m = 1.3080 g, d = 30.0 mm, t = 0.0958 mm -> N = 3.9991e+21 atoms, n = 5.6576e+20 at/cm2 (0.1850 g/cm2)
+# BIF (photons) : 0.766    photon attenuation f_att = 0.9954 (mu/rho = 0.05 cm2/g)
+# irradiation   : N_p = 2.6300e+18 -> 3.7571e+05 pulses of 7.0e+12 p; t_irr = 1965745 s, t_wait = 15725 s, t_count = 259889 s
+# photons/pulse (full beam) above (g,n) threshold = 2.0575e+05
+# flux-averaged sigma above threshold = 118.19 mb
+# Int sigma*phi_L dlnE         = 2.43165e+04 b*photons/pulse
+# 196Au produced per pulse      = 1.04895e+01
+# 196Au produced (total)        = 3.94107e+06
+# production rate R             = 2.00487e+00 /s ;  saturation factor = 0.92249
+# A0 (end of irradiation)       = 1.84948e+00 Bq  (1.41398e+00 Bq/g)
+# A at start of counting        = 1.81203e+00 Bq
+# line  Egam[keV]      Igam        eps  C_calc(g,n)       C_exp  (g,n)/exp
+    21    355.730 8.700e-01  9.599e-03   3.3369e+03  9.2260e+03     0.3617
+    22    333.030 2.290e-01  1.006e-02   9.2052e+02  2.6250e+03     0.3507
